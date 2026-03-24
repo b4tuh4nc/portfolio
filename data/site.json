@@ -1,0 +1,149 @@
+{
+  "meta": {
+    "title": "Alex Chen | Computer Engineer",
+    "description": "Distributed systems, kernel-level optimizations, cloud native engineering.",
+    "brandName": "PROTOCOL_CE"
+  },
+  "hero": {
+    "statusLine": "SYSTEM_STATUS: ACTIVE // ROLE: COMPUTER_ENGINEER",
+    "nameHighlight": "Alex Chen",
+    "headlineLine2": "a Computer Engineer",
+    "subtitle": "Architecting high-performance distributed systems and kernel-level optimizations. Merging the precision of hardware with the scale of cloud native engineering.",
+    "primaryCta": "Initialize Sequence",
+    "primaryCtaHref": "#projects",
+    "secondaryCta": "View_Core_Stack",
+    "secondaryCtaHref": "#exp",
+    "codeFileName": "kernel_init.rs",
+    "codeLines": [
+      "use std::system::core;",
+      "fn main() {",
+      "    // Initializing Alex_Chen_OS",
+      "    let engine = Engineer::new(\"Alex Chen\");",
+      "    engine.optimize_kernel();",
+      "    engine.scale_distributed_systems();",
+      "    loop {",
+      "        engine.innovate();",
+      "    }",
+      "}"
+    ]
+  },
+  "projects": {
+    "sectionEyebrow": "Deployment_History",
+    "sectionTitle": "ENGINEERING_MODULES",
+    "statsLine": "TOTAL_SHIPPED: 14 // ACTIVE_NODES: 04",
+    "items": [
+      {
+        "id": "p1",
+        "featured": true,
+        "gridSpan": 8,
+        "category": "ARCHITECTURE // RUST",
+        "title": "Titan-Core: Distributed Consensus Engine",
+        "description": "A high-throughput Paxos-based replication engine capable of processing 1M+ transactions per second with sub-5ms latency.",
+        "imageUrl": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80",
+        "tags": ["raft", "grpc", "rdma"]
+      },
+      {
+        "id": "p2",
+        "featured": false,
+        "gridSpan": 4,
+        "category": "Low_Level // C++",
+        "title": "Lnx-Scheduler Bypass",
+        "description": "Kernel-space module for real-time task prioritizing in high-frequency trading environments. 15% reduction in context-switch overhead.",
+        "tags": ["C++"],
+        "icon": "memory",
+        "linkUrl": "https://github.com",
+        "linkLabel": "github.io/lnx-bypass"
+      },
+      {
+        "id": "p3",
+        "featured": false,
+        "gridSpan": 4,
+        "category": "Cloud_Native // K8S",
+        "title": "Zero-Trust Mesh",
+        "description": "Service-to-service encryption layer for multi-region Kubernetes clusters using Istio and mTLS.",
+        "tags": ["CLOUD-NATIVE", "K8S"],
+        "icon": "cloud_done"
+      },
+      {
+        "id": "p4",
+        "featured": false,
+        "gridSpan": 8,
+        "category": "SecOps // Automation",
+        "title": "Hardened Pipeline Engine",
+        "description": "Automated security scanning and binary provenance verification for Fortune 500 CI/CD workflows.",
+        "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80",
+        "tags": ["TERRAFORM", "VAULT", "GOCD"]
+      }
+    ]
+  },
+  "skills": {
+    "title": "TECH_DNA",
+    "description": "My technical foundations are built on reliability, scalability, and security-first principles.",
+    "coreTitle": "Core_Languages",
+    "coreLanguages": [
+      { "name": "Rust", "level": "98%" },
+      { "name": "Go / Golang", "level": "92%" },
+      { "name": "C++ / ASM", "level": "85%" },
+      { "name": "SQL", "level": "95%" }
+    ],
+    "infraTitle": "Infra_Ops",
+    "infraOps": [
+      { "name": "Kubernetes", "level": "expert" },
+      { "name": "AWS / GCP", "level": "architect" },
+      { "name": "PostgreSQL", "level": "advanced" },
+      { "name": "Terraform", "level": "expert" }
+    ],
+    "certificationsTitle": "Certifications_Log",
+    "certifications": [
+      "AWS_SOLUTION_ARCHITECT_PRO",
+      "CKAD_K8S",
+      "OFFENSIVE_SECURITY_OSCP"
+    ]
+  },
+  "experience": {
+    "title": "CHRONOLOGY",
+    "items": [
+      {
+        "id": "e1",
+        "period": "2021 — PRESENT",
+        "title": "Principal Systems Engineer",
+        "company": "CloudScale Dynamics",
+        "description": "Leading the migration of monolith infrastructure to decentralized micro-kernels. Optimized database throughput by 40% using custom Rust caching layers.",
+        "current": true
+      },
+      {
+        "id": "e2",
+        "period": "2018 — 2021",
+        "title": "Backend Infrastructure Engineer",
+        "company": "DataGrid Systems",
+        "description": "Architected real-time data pipelines processing 50TB/day. Integrated zero-trust security protocols across all cloud-native deployments."
+      },
+      {
+        "id": "e3",
+        "period": "2016 — 2018",
+        "title": "Junior Software Engineer",
+        "company": "KernelLabs",
+        "description": "Contributed to Linux kernel upstream patches for ARM64 memory management modules. Developed internal tooling in C++."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Let's Connect",
+    "subtitle": "Open for collaboration on distributed systems, security audits, or high-performance computing projects.",
+    "emailLabel": "encrypted_mail",
+    "email": "alex.chen@protocol.ce",
+    "gitLabel": "git_identity",
+    "github": "github.com/chen-optimize",
+    "locationLabel": "current_node",
+    "location": "San Francisco, CA"
+  },
+  "footer": {
+    "left": "ALEX_CHEN // ENG",
+    "center": "©2024 SYSTEM_ARCHITECT // KINETIC_MONOLITH",
+    "links": [
+      { "label": "GITHUB", "href": "#" },
+      { "label": "LINKEDIN", "href": "#" },
+      { "label": "SOURCE", "href": "#" }
+    ]
+  }
+}
