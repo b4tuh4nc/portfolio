@@ -1,0 +1,152 @@
+body {
+  background: var(--bg);
+}
+
+.admin-main .section {
+  padding: clamp(3rem, 7vw, 4.5rem) 0;
+}
+
+.admin-hero {
+  padding-top: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.admin-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 4.5vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.admin-subtitle {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  max-width: 64rem;
+}
+
+.admin-note {
+  margin: 1rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.admin-note code {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.admin-status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  min-height: 3rem;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.admin-grid--two .admin-card {
+  grid-column: span 6;
+}
+
+.admin-card {
+  grid-column: span 4;
+  padding: 1.25rem 1.25rem 1.35rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  box-shadow: var(--shadow-card);
+}
+
+@media (max-width: 1024px) {
+  .admin-card {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-card,
+  .admin-grid--two .admin-card {
+    grid-column: span 12;
+  }
+}
+
+.admin-h2 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
+.admin-help {
+  margin: -0.35rem 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 520px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.json-area {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 0.6rem 0;
+  color: var(--text-muted);
+}
+

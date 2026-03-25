@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin — Portföy İçerik Düzenleme</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo">← Siteye Dön</a>
+        <nav class="nav" aria-label="Admin menü">
+          <a href="#site">Genel</a>
+          <a href="#portfolio">Skills / Projects</a>
+          <a href="#export">Import / Export</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tema değiştir" title="Tema değiştir">
+          <span class="theme-icon theme-icon--moon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon--sun" aria-hidden="true" hidden>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5" />
+              <path
+                d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+              />
+            </svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="section admin-hero">
+        <div class="container">
+          <h1 class="admin-title">Admin Panel</h1>
+          <p class="admin-subtitle">
+            Burada yaptığın değişiklikler <strong>bu tarayıcıda</strong> saklanır (localStorage). Vercel’e kalıcı
+            göndermek için export alıp repoya commit/push yapmalısın.
+          </p>
+          <div class="admin-actions">
+            <button class="btn btn-primary" id="saveBtn" type="button">Kaydet</button>
+            <button class="btn btn-outline" id="resetBtn" type="button">Sıfırla (Tarayıcıdan)</button>
+            <a class="btn btn-outline" href="index.html" target="_blank" rel="noreferrer">Siteyi Önizle</a>
+          </div>
+          <p class="admin-note">
+            Not: Şifre yok. Bu sayfa <code>/admin</code> veya <code>/admin.html</code> ile erişilebilir. Şifre
+            eklemek istediğinde Vercel Auth / Basic Auth / token kontrolü ekleyebiliriz.
+          </p>
+          <div class="admin-status" id="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="site" class="section">
+        <div class="container admin-grid">
+          <div class="admin-card">
+            <h2 class="admin-h2">Genel</h2>
+            <div class="field">
+              <label for="logo">Logo Metni</label>
+              <input id="logo" type="text" placeholder="Silicon Slate" />
+            </div>
+            <div class="field">
+              <label for="footerCopy">Footer Yazısı</label>
+              <input id="footerCopy" type="text" placeholder="© 2025 ... " />
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-h2">Hero</h2>
+            <div class="field">
+              <label for="heroEyebrow">Üst Başlık (eyebrow)</label>
+              <input id="heroEyebrow" type="text" />
+            </div>
+            <div class="field field-row">
+              <div>
+                <label for="heroTitleText">Başlık (normal)</label>
+                <input id="heroTitleText" type="text" />
+              </div>
+              <div>
+                <label for="heroTitleAccent">Başlık (vurgulu)</label>
+                <input id="heroTitleAccent" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="heroDesc">Açıklama</label>
+              <textarea id="heroDesc" rows="4"></textarea>
+            </div>
+            <div class="field field-row">
+              <div>
+                <label for="heroPrimaryLabel">Buton 1 Yazı</label>
+                <input id="heroPrimaryLabel" type="text" />
+              </div>
+              <div>
+                <label for="heroPrimaryHref">Buton 1 Link</label>
+                <input id="heroPrimaryHref" type="text" placeholder="#projects" />
+              </div>
+            </div>
+            <div class="field field-row">
+              <div>
+                <label for="heroSecondaryLabel">Buton 2 Yazı</label>
+                <input id="heroSecondaryLabel" type="text" />
+              </div>
+              <div>
+                <label for="heroSecondaryHref">Buton 2 Link</label>
+                <input id="heroSecondaryHref" type="text" placeholder="#contact" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="heroImageSrc">Görsel URL (hero)</label>
+              <input id="heroImageSrc" type="text" placeholder="https://... veya /resim.jpg" />
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-h2">About</h2>
+            <div class="field field-row">
+              <div>
+                <label for="aboutTitleText">Başlık (normal)</label>
+                <input id="aboutTitleText" type="text" />
+              </div>
+              <div>
+                <label for="aboutTitleAccent">Başlık (vurgulu)</label>
+                <input id="aboutTitleAccent" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="aboutP1">Paragraf 1</label>
+              <textarea id="aboutP1" rows="4"></textarea>
+            </div>
+            <div class="field">
+              <label for="aboutP2">Paragraf 2</label>
+              <textarea id="aboutP2" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-h2">Contact / CTA</h2>
+            <div class="field field-row">
+              <div>
+                <label for="ctaTitleText">Başlık (normal)</label>
+                <input id="ctaTitleText" type="text" />
+              </div>
+              <div>
+                <label for="ctaTitleAccent">Başlık (vurgulu)</label>
+                <input id="ctaTitleAccent" type="text" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ctaDesc">Açıklama</label>
+              <textarea id="ctaDesc" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="emailAddress">E-posta</label>
+              <input id="emailAddress" type="email" placeholder="hello@batuhanciftci.com" />
+            </div>
+            <div class="field field-row">
+              <div>
+                <label for="linkedinHref">LinkedIn Link</label>
+                <input id="linkedinHref" type="text" placeholder="https://linkedin.com/in/..." />
+              </div>
+              <div>
+                <label for="githubHref">GitHub Link</label>
+                <input id="githubHref" type="text" placeholder="https://github.com/..." />
+              </div>
+            </div>
+            <div class="field">
+              <label for="twitterHref">Twitter/X Link</label>
+              <input id="twitterHref" type="text" placeholder="https://x.com/..." />
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-h2">Projects başlığı</h2>
+            <div class="field field-row">
+              <div>
+                <label for="archiveLabel">Archive Link Yazı</label>
+                <input id="archiveLabel" type="text" placeholder="View Archive →" />
+              </div>
+              <div>
+                <label for="archiveHref">Archive Link URL</label>
+                <input id="archiveHref" type="text" placeholder="#" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="section">
+        <div class="container admin-grid admin-grid--two">
+          <div class="admin-card">
+            <h2 class="admin-h2">Skills (JSON)</h2>
+            <p class="admin-help">Format: <code>[{"name":"Go","category":"Backend"}, ...]</code></p>
+            <textarea id="skillsJson" class="json-area" rows="16"></textarea>
+          </div>
+          <div class="admin-card">
+            <h2 class="admin-h2">Projects (JSON)</h2>
+            <p class="admin-help">
+              Format: <code>[{"title":"...","description":"...","tags":["..."],"icon":"terminal|database|cloud"}, ...]</code>
+            </p>
+            <textarea id="projectsJson" class="json-area" rows="16"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section id="export" class="section">
+        <div class="container admin-grid admin-grid--two">
+          <div class="admin-card">
+            <h2 class="admin-h2">Export</h2>
+            <p class="admin-help">
+              Vercel’de kalıcı olması için export alıp repoya commit/push yapmalısın.
+            </p>
+            <div class="admin-actions">
+              <button class="btn btn-primary" id="exportJsonBtn" type="button">content.json indir</button>
+              <button class="btn btn-outline" id="exportDataJsBtn" type="button">data.js (sadece skills/projects)</button>
+            </div>
+          </div>
+          <div class="admin-card">
+            <h2 class="admin-h2">Import</h2>
+            <p class="admin-help">Daha önce export ettiğin <code>content.json</code> dosyasını içeri al.</p>
+            <input id="importFile" type="file" accept="application/json" />
+            <div class="admin-actions">
+              <button class="btn btn-outline" id="importBtn" type="button">İçe Aktar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="main.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -4,6 +4,7 @@
   const moon = toggle?.querySelector(".theme-icon--moon");
   const sun = toggle?.querySelector(".theme-icon--sun");
   const STORAGE_KEY = "silicon-slate-theme";
+  const CONTENT_KEY = "silicon-slate-content-v1";
 
   function setIcons(theme) {
     if (!moon || !sun) return;
@@ -36,6 +37,97 @@
     const current = root.getAttribute("data-theme") === "dark" ? "dark" : "light";
     applyTheme(current === "dark" ? "light" : "dark");
   });
+
+  function loadAdminContent() {
+    try {
+      const raw = localStorage.getItem(CONTENT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function setText(id, value) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = value ?? "";
+  }
+
+  function setLink(id, label, href) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (typeof label === "string") el.textContent = label;
+    if (typeof href === "string") el.setAttribute("href", href);
+  }
+
+  function applySiteContent(site) {
+    if (!site || typeof site !== "object") return;
+
+    if (typeof site.logo === "string") {
+      setText("siteLogo", site.logo);
+      setText("footerLogo", site.logo);
+    }
+
+    if (typeof site.heroEyebrow === "string") setText("heroEyebrow", site.heroEyebrow);
+    if (typeof site.heroTitleText === "string") setText("heroTitleText", site.heroTitleText);
+    if (typeof site.heroTitleAccent === "string") setText("heroTitleAccent", site.heroTitleAccent);
+    if (typeof site.heroDesc === "string") setText("heroDesc", site.heroDesc);
+
+    if (site.heroPrimaryCta && typeof site.heroPrimaryCta === "object") {
+      setLink("heroPrimaryCta", site.heroPrimaryCta.label, site.heroPrimaryCta.href);
+    }
+    if (site.heroSecondaryCta && typeof site.heroSecondaryCta === "object") {
+      setLink("heroSecondaryCta", site.heroSecondaryCta.label, site.heroSecondaryCta.href);
+    }
+
+    if (typeof site.heroImageSrc === "string") {
+      const img = document.getElementById("heroImage");
+      if (img && img.tagName === "IMG") img.setAttribute("src", site.heroImageSrc);
+    }
+
+    if (typeof site.aboutTitleText === "string") setText("aboutTitleText", site.aboutTitleText);
+    if (typeof site.aboutTitleAccent === "string") setText("aboutTitleAccent", site.aboutTitleAccent);
+    if (typeof site.aboutP1 === "string") setText("aboutP1", site.aboutP1);
+    if (typeof site.aboutP2 === "string") setText("aboutP2", site.aboutP2);
+
+    if (site.projectsArchive && typeof site.projectsArchive === "object") {
+      setLink("projectsArchiveLink", site.projectsArchive.label, site.projectsArchive.href);
+    }
+
+    if (typeof site.ctaTitleText === "string") setText("ctaTitleText", site.ctaTitleText);
+    if (typeof site.ctaTitleAccent === "string") setText("ctaTitleAccent", site.ctaTitleAccent);
+    if (typeof site.ctaDesc === "string") setText("ctaDesc", site.ctaDesc);
+
+    if (site.email && typeof site.email === "object") {
+      const emailEl = document.getElementById("ctaEmail");
+      if (emailEl) {
+        if (typeof site.email.address === "string") {
+          const textNode = Array.from(emailEl.childNodes).find((n) => n.nodeType === Node.TEXT_NODE);
+          if (textNode) textNode.textContent = ` ${site.email.address}`;
+          else emailEl.appendChild(document.createTextNode(` ${site.email.address}`));
+          emailEl.setAttribute("href", `mailto:${site.email.address}`);
+        }
+      }
+      if (typeof site.email.footerLabel === "string" || typeof site.email.address === "string") {
+        setLink("footerEmail", site.email.footerLabel ?? "Email", `mailto:${site.email.address ?? "hello@example.com"}`);
+      }
+    }
+
+    if (site.socials && typeof site.socials === "object") {
+      if (site.socials.linkedin) setLink("socialLinkedIn", site.socials.linkedin.label, site.socials.linkedin.href);
+      if (site.socials.github) setLink("socialGitHub", site.socials.github.label, site.socials.github.href);
+      if (site.socials.twitter) setLink("socialTwitter", site.socials.twitter.label, site.socials.twitter.href);
+
+      if (site.socials.github) setLink("footerGitHub", site.socials.github.label ?? "GitHub", site.socials.github.href);
+      if (site.socials.linkedin)
+        setLink("footerLinkedIn", site.socials.linkedin.label ?? "LinkedIn", site.socials.linkedin.href);
+    }
+
+    if (typeof site.footerCopy === "string") setText("footerCopy", site.footerCopy);
+  }
 
   function iconSvg(type) {
     if (type === "database") {
@@ -92,7 +184,13 @@
       .replace(/"/g, "&quot;");
   }
 
+  const adminContent = loadAdminContent();
+  if (adminContent?.portfolio && typeof adminContent.portfolio === "object") {
+    window.PORTFOLIO_DATA = adminContent.portfolio;
+  }
+
   initTheme();
   renderSkills();
   renderProjects();
+  applySiteContent(adminContent?.site);
 })();

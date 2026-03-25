@@ -15,7 +15,7 @@
   <body>
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#home" class="logo">Silicon Slate</a>
+        <a href="#home" class="logo" id="siteLogo">Silicon Slate</a>
         <nav class="nav" aria-label="Ana menü">
           <a href="#home">Home</a>
           <a href="#about">About</a>
@@ -49,17 +49,17 @@
       <section id="home" class="section hero">
         <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow">System Architect &amp; Developer</p>
+            <p class="eyebrow" id="heroEyebrow">System Architect &amp; Developer</p>
             <h1 class="hero-title">
-              Building Systems with <span class="text-accent">Precision</span>
+              <span id="heroTitleText">Building Systems with</span> <span class="text-accent" id="heroTitleAccent">Precision</span>
             </h1>
-            <p class="hero-desc">
+            <p class="hero-desc" id="heroDesc">
               Buraya kısa bir tanıtım metni gelecek: dağıtık sistemler, düşük seviye optimizasyonlar ve bulut altyapısı
               üzerine odaklandığınızı anlatabilirsiniz.
             </p>
             <div class="hero-actions">
-              <a href="#projects" class="btn btn-primary">View Projects</a>
-              <a href="#contact" class="btn btn-outline">Contact Me</a>
+              <a href="#projects" class="btn btn-primary" id="heroPrimaryCta">View Projects</a>
+              <a href="#contact" class="btn btn-outline" id="heroSecondaryCta">Contact Me</a>
             </div>
           </div>
           <div class="hero-visual">
@@ -70,6 +70,7 @@
                 width="520"
                 height="620"
                 alt="Profil görseli — kendi fotoğrafınızla değiştirin"
+                id="heroImage"
               />
             </figure>
           </div>
@@ -79,14 +80,14 @@
       <section id="about" class="section about">
         <div class="container about-grid">
           <h2 class="about-heading">
-            Behind the <span class="text-accent">Source Code</span>
+            <span id="aboutTitleText">Behind the</span> <span class="text-accent" id="aboutTitleAccent">Source Code</span>
           </h2>
           <div class="about-body">
-            <p>
+            <p id="aboutP1">
               İlk paragraf: deneyiminiz, çalışma şekliniz ve teknik odağınız hakkında placeholder metin. İsterseniz yıl
               sayısı, sektör veya ürün örnekleri ekleyin.
             </p>
-            <p>
+            <p id="aboutP2">
               İkinci paragraf: mimari yaklaşım, güvenilirlik, performans veya öğrenmeye verdiğiniz önem gibi temaları
               burada genişletebilirsiniz.
             </p>
@@ -113,7 +114,7 @@
               <p class="eyebrow">Selected Works</p>
               <h2>Recent Projects</h2>
             </div>
-            <a href="#" class="link-arrow">View Archive →</a>
+            <a href="#" class="link-arrow" id="projectsArchiveLink">View Archive →</a>
           </header>
           <div class="projects-grid" id="projectsGrid"></div>
         </div>
@@ -123,12 +124,12 @@
         <div class="container">
           <div class="cta-box">
             <h2 class="cta-title">
-              Let's talk <span class="text-accent">Architecture.</span>
+              <span id="ctaTitleText">Let's talk</span> <span class="text-accent" id="ctaTitleAccent">Architecture.</span>
             </h2>
-            <p class="cta-desc">
+            <p class="cta-desc" id="ctaDesc">
               İş birliği veya danışmanlık için buraya kısa bir davet cümlesi ekleyin.
             </p>
-            <a class="cta-email" href="mailto:hello@example.com">
+            <a class="cta-email" href="mailto:hello@example.com" id="ctaEmail">
               <span class="cta-email-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -138,9 +139,9 @@
               hello@example.com
             </a>
             <ul class="cta-socials">
-              <li><a href="#">LinkedIn</a></li>
-              <li><a href="#">GitHub</a></li>
-              <li><a href="#">Twitter</a></li>
+              <li><a href="#" id="socialLinkedIn">LinkedIn</a></li>
+              <li><a href="#" id="socialGitHub">GitHub</a></li>
+              <li><a href="#" id="socialTwitter">Twitter</a></li>
             </ul>
           </div>
         </div>
@@ -149,12 +150,13 @@
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <span class="logo logo--footer">Silicon Slate</span>
-        <p class="footer-copy">© 2025 Silicon Slate. Engineered with precision.</p>
+        <span class="logo logo--footer" id="footerLogo">Silicon Slate</span>
+        <p class="footer-copy" id="footerCopy">© 2025 Silicon Slate. Engineered with precision.</p>
         <nav class="footer-links" aria-label="Alt bağlantılar">
-          <a href="#">GitHub</a>
-          <a href="#">LinkedIn</a>
-          <a href="mailto:hello@example.com">Email</a>
+          <a href="#" id="footerGitHub">GitHub</a>
+          <a href="#" id="footerLinkedIn">LinkedIn</a>
+          <a href="mailto:hello@example.com" id="footerEmail">Email</a>
+          <a href="admin.html" id="footerAdmin">Admin</a>
         </nav>
       </div>
     </footer>
