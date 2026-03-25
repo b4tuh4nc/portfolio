@@ -1,5 +1,12 @@
 (function () {
   const CONTENT_KEY = "silicon-slate-content-v1";
+  const SUPABASE_URL = "https://ynyetzsqjfttfwuzpizg.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlueWV0enNxamZ0dGZ3dXpwaXpnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0NTI0MDksImV4cCI6MjA5MDAyODQwOX0.tI4MDuGFgxAHNxTNhm1d-nnDAdmdmMT70uKlIe6k1fk";
+
+  let supabase;
+  if (window.supabase) {
+    supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  }
 
   const els = {
     status: document.getElementById("status"),
@@ -9,6 +16,15 @@
     exportDataJsBtn: document.getElementById("exportDataJsBtn"),
     importFile: document.getElementById("importFile"),
     importBtn: document.getElementById("importBtn"),
+    // Auth elements
+    loginOverlay: document.getElementById("loginOverlay"),
+    adminMain: document.getElementById("adminMain"),
+    loginForm: document.getElementById("loginForm"),
+    loginEmail: document.getElementById("loginEmail"),
+    loginPassword: document.getElementById("loginPassword"),
+    loginStatus: document.getElementById("loginStatus"),
+    logoutBtn: document.getElementById("logoutBtn"),
+    logoutBtnContainer: document.getElementById("logoutBtnContainer"),
   };
 
   function setStatus(msg, kind = "info") {
@@ -271,9 +287,61 @@
     });
   }
 
+  async function checkSession() {
+    if (!supabase) return;
+    const { data, error } = await supabase.auth.getSession();
+    if (data?.session) {
+      showAdmin();
+    } else {
+      showLogin();
+    }
+  }
+
+  function showAdmin() {
+    if (els.loginOverlay) els.loginOverlay.style.display = "none";
+    if (els.adminMain) els.adminMain.style.display = "block";
+    if (els.logoutBtnContainer) els.logoutBtnContainer.style.display = "block";
+  }
+
+  function showLogin() {
+    if (els.loginOverlay) els.loginOverlay.style.display = "flex";
+    if (els.adminMain) els.adminMain.style.display = "none";
+    if (els.logoutBtnContainer) els.logoutBtnContainer.style.display = "none";
+  }
+
+  els.loginForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!supabase) return;
+
+    const email = els.loginEmail.value;
+    const password = els.loginPassword.value;
+    if (els.loginStatus) els.loginStatus.textContent = "Giriş yapılıyor...";
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      if (els.loginStatus) {
+        els.loginStatus.textContent = `Hata: ${error.message}`;
+        els.loginStatus.style.color = "red";
+      }
+    } else {
+      showAdmin();
+    }
+  });
+
+  els.logoutBtn?.addEventListener("click", async () => {
+    if (!supabase) return;
+    await supabase.auth.signOut();
+    showLogin();
+  });
+
   const existing = loadContent();
   populateForm(existing);
   wireEvents();
+  checkSession();
   setStatus(existing ? "Mevcut admin içeriği yüklendi." : "Hazır. Düzenleyip Kaydet’e bas.", "info");
 })();
 
